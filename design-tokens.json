@@ -1,0 +1,91 @@
+{
+  "colors": {
+    "primary": "#0066cc",
+    "primaryHover": "#0052a3",
+    "secondary": "#00a86b",
+    "background": "#ffffff",
+    "surface": "#f8f9fa",
+    "surfaceHover": "#f1f3f4",
+    "textPrimary": "#202124",
+    "textSecondary": "#5f6368",
+    "textTertiary": "#80868b",
+    "border": "#dadce0",
+    "borderHover": "#c0c4cc",
+    "error": "#d93025",
+    "warning": "#f9ab00",
+    "success": "#1e8e3e",
+    "info": "#1a73e8"
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": "\"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+      "heading": "\"Google Sans\", \"Inter\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif"
+    },
+    "fontSize": {
+      "xs": "0.75rem",
+      "sm": "0.875rem",
+      "base": "1rem",
+      "lg": "1.125rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.25rem",
+      "5xl": "3rem",
+      "6xl": "3.75rem"
+    },
+    "lineHeight": {
+      "tight": "1.25",
+      "normal": "1.5",
+      "relaxed": "1.75"
+    },
+    "fontWeight": {
+      "normal": "400",
+      "medium": "500",
+      "semibold": "600",
+      "bold": "700"
+    }
+  },
+  "spacing": {
+    "xs": "0.25rem",
+    "sm": "0.5rem",
+    "md": "1rem",
+    "lg": "1.5rem",
+    "xl": "2rem",
+    "2xl": "3rem",
+    "3xl": "4rem",
+    "4xl": "6rem"
+  },
+  "borderRadius": {
+    "sm": "0.25rem",
+    "md": "0.5rem",
+    "lg": "0.75rem",
+    "xl": "1rem",
+    "full": "9999px"
+  },
+  "shadows": {
+    "sm": "0 1px 2px 0 rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15)",
+    "md": "0 4px 6px -1px rgba(60, 64, 67, 0.3), 0 2px 4px -1px rgba(60, 64, 67, 0.06)",
+    "lg": "0 10px 25px -5px rgba(60, 64, 67, 0.3), 0 10px 10px -5px rgba(60, 64, 67, 0.04)",
+    "xl": "0 20px 25px -5px rgba(60, 64, 67, 0.3), 0 10px 10px -5px rgba(60, 64, 67, 0.04)"
+  },
+  "breakpoints": {
+    "sm": "480px",
+    "md": "768px",
+    "lg": "1024px",
+    "xl": "1280px"
+  },
+  "transitions": {
+    "fast": "150ms ease-in-out",
+    "normal": "250ms ease-in-out",
+    "slow": "350ms ease-in-out"
+  },
+  "zIndex": {
+    "dropdown": "1000",
+    "sticky": "1020",
+    "fixed": "1030",
+    "modalBackdrop": "1040",
+    "modal": "1050",
+    "popover": "1060",
+    "tooltip": "1070"
+  }
+}

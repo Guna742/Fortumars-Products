@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details — FortuMars</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/styles.css">
+    <style>
+        .product-detail-page {
+            padding: var(--spacing-4xl) 0;
+        }
+        .detail-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-4xl);
+            align-items: center;
+            margin-bottom: var(--spacing-4xl);
+        }
+        .detail-image {
+            width: 100%;
+            border-radius: var(--border-radius-xl);
+            box-shadow: var(--shadow-xl);
+        }
+        .detail-info h1 {
+            font-size: var(--font-size-5xl);
+            margin-bottom: var(--spacing-md);
+        }
+        .detail-tagline {
+            font-size: var(--font-size-xl);
+            color: var(--color-primary);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-lg);
+        }
+        .detail-description {
+            font-size: var(--font-size-lg);
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--spacing-xl);
+        }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-xl);
+            margin-top: var(--spacing-3xl);
+        }
+        .spec-item {
+            padding: var(--spacing-lg);
+            background: var(--color-surface);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+        }
+        .spec-item h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+        @media (max-width: 768px) {
+            .detail-hero {
+                grid-template-columns: 1fr;
+            }
+            .specs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" role="banner">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="header-logo">
+                    <img src="./assets/icons/brand-logo.svg" alt="FortuMars Logo" class="logo-icon">
+                    <strong>FortuMars</strong>
+                </a>
+                <nav class="header-nav">
+                    <a href="products.html" class="header-nav-link">Products</a>
+                    <a href="fortumars.html" class="header-nav-link">About</a>
+                    <a href="index.html#contact" class="header-nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="product-detail-page">
+        <div class="container">
+            <div id="product-content">
+                <!-- Content will be populated by JS based on URL param -->
+                <div class="text-center">
+                    <h1>Loading Product Details...</h1>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 FortuMars. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const product = products.find(p => p.id === productId);
+
+            const contentDiv = document.getElementById('product-content');
+
+            if (product) {
+                document.title = `${product.title} — FortuMars`;
+                contentDiv.innerHTML = `
+                    <div class="detail-hero">
+                        <div class="detail-info">
+                            <div class="card-icon" style="font-size: 4rem; margin-bottom: 1rem;">${product.icon}</div>
+                            <h1>${product.title}</h1>
+                            <p class="detail-tagline">${product.tagline}</p>
+                            <p class="detail-description">${product.description}</p>
+                            <div class="hero-actions">
+                                <a href="#" class="btn btn-primary">Get Started Now</a>
+                                <a href="products.html" class="btn btn-secondary">Back to Products</a>
+                            </div>
+                        </div>
+                        <div class="hero-visual">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" alt="${product.title}" class="detail-image">
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <h2>In-depth Overview</h2>
+                        <p>${product.description} This solution is built using state-of-the-art technologies including advanced AI models, scalable cloud infrastructure, and intuitive user interfaces. Our team of experts ensures that every implementation is tailored to your specific business needs, providing unmatched performance and reliability.</p>
+                        
+                        <div class="specs-grid">
+                            <div class="spec-item">
+                                <h3>Advanced Capabilities</h3>
+                                <p>Leverage the latest breakthroughs in technology to gain a competitive edge in your industry.</p>
+                            </div>
+                            <div class="spec-item">
+                                <h3>Seamless Integration</h3>
+                                <p>Easily connects with your existing workflows and software ecosystem without friction.</p>
+                            </div>
+                            <div class="spec-item">
+                                <h3>Enterprise Security</h3>
+                                <p>Built with multiple layers of security to protect your sensitive data and ensure compliance.</p>
+                            </div>
+                            <div class="spec-item">
+                                <h3>Scalable Growth</h3>
+                                <p>Designed to grow with your business, from small teams to global enterprises.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                contentDiv.innerHTML = `
+                    <div class="text-center">
+                        <h1>Product Not Found</h1>
+                        <p>The product you are looking for does not exist or has been moved.</p>
+                        <a href="products.html" class="btn btn-primary mt-xl">View All Products</a>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

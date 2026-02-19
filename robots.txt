@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Sitemap: https://fortumars.com/sitemap.xml
+
+# Disallow specific directories if needed
+# Disallow: /admin/
+# Disallow: /private/
+
+# Allow specific bots
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
